@@ -9,6 +9,7 @@ import {
   idSchema,
   isoDate,
   isoDateTime,
+  newsUrl,
   shortText,
   slugSchema,
 } from './primitives'
@@ -72,7 +73,7 @@ export const clientInputSchema = clientSchema.pick({ name: true, logoUrl: true, 
 
 export const newsBatchInputSchema = z.object({
   clientId: idSchema,
-  urls: z.array(httpUrl).min(1).max(MAX_LINKS_PER_BATCH),
+  urls: z.array(newsUrl).min(1).max(MAX_LINKS_PER_BATCH),
   utmCampaign: shortText(120).optional(),
 })
 

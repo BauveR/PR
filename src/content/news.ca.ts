@@ -16,7 +16,7 @@ export const newsCA: NewsContent = {
     resultFailed: '{count} sense dades automàtiques: revisa-les i edita-les a mà.',
     errors: {
       empty: 'Enganxa almenys un enllaç.',
-      invalidLines: 'Aquestes línies no són enllaços http o https vàlids: {lines}.',
+      invalidLines: 'Aquestes línies no són enllaços vàlids (http o https en un domini públic): {lines}.',
       tooMany: 'Com a màxim {max} enllaços cada vegada.',
       utmCampaign: 'Escriu el nom de la campanya.',
       generic: "No s'han pogut afegir les notícies. Torna-ho a provar.",

@@ -16,7 +16,7 @@ export const newsES: NewsContent = {
     resultFailed: '{count} sin datos automáticos: revísalas y edítalas a mano.',
     errors: {
       empty: 'Pega al menos un enlace.',
-      invalidLines: 'Estas líneas no son enlaces http o https válidos: {lines}.',
+      invalidLines: 'Estas líneas no son enlaces válidos (http o https en un dominio público): {lines}.',
       tooMany: 'Como máximo {max} enlaces cada vez.',
       utmCampaign: 'Escribe el nombre de la campaña.',
       generic: 'No se han podido añadir las noticias. Inténtalo de nuevo.',

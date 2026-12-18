@@ -16,7 +16,7 @@ export const newsEN: NewsContent = {
     resultFailed: '{count} without automatic details: review and edit them manually.',
     errors: {
       empty: 'Paste at least one link.',
-      invalidLines: 'These lines are not valid http or https links: {lines}.',
+      invalidLines: 'These lines are not valid links (http or https on a public domain): {lines}.',
       tooMany: 'Up to {max} links at a time.',
       utmCampaign: 'Enter the campaign name.',
       generic: 'Could not add the news. Please try again.',

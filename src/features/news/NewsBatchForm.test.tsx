@@ -36,7 +36,7 @@ describe('NewsBatchForm', () => {
     await userEvent.type(urlsField(), 'https://a.example{enter}esto no{enter}ftp://x')
     await userEvent.click(screen.getByRole('checkbox', { name: t.utmToggle }))
     await submit()
-    expect(screen.getByText('Estas líneas no son enlaces http o https válidos: 2, 3.')).toBeInTheDocument()
+    expect(screen.getByText('Estas líneas no son enlaces válidos (http o https en un dominio público): 2, 3.')).toBeInTheDocument()
     expect(screen.getByText(t.errors.utmCampaign)).toBeInTheDocument()
     expect(fetchMock).not.toHaveBeenCalledWith('/api/links', expect.anything())
   })
