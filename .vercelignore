@@ -4,3 +4,4 @@
 src/test
 coverage
 scripts
+**/*.testkit.ts

@@ -6,15 +6,27 @@ export default mergeConfig(
   defineConfig({
     test: {
       globals: true,
-      environment: 'jsdom',
-      setupFiles: ['./src/test/setup.ts'],
-      include: ['src/**/*.test.{ts,tsx}', 'shared/**/*.test.ts', 'api/**/*.test.ts'],
-      css: false,
+      projects: [
+        {
+          extends: true,
+          test: {
+            name: 'web',
+            environment: 'jsdom',
+            setupFiles: ['./src/test/setup.ts'],
+            include: ['src/**/*.test.{ts,tsx}'],
+            css: false,
+          },
+        },
+        {
+          extends: true,
+          test: { name: 'api', environment: 'node', include: ['api/**/*.test.ts', 'shared/**/*.test.ts'] },
+        },
+      ],
       coverage: {
         provider: 'v8',
         reporter: ['text', 'html', 'lcov'],
         include: ['src/**/*.{ts,tsx}', 'shared/**/*.ts', 'api/**/*.ts'],
-        exclude: ['src/main.tsx', 'src/test/**', '**/*.d.ts', '**/*.test.{ts,tsx}'],
+        exclude: ['src/main.tsx', 'src/test/**', '**/*.d.ts', '**/*.test.{ts,tsx}', '**/*.testkit.ts'],
         thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
       },
     },
