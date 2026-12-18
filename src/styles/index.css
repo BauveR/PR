@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import 'lenis/dist/lenis.css';
 
 /* Modo oscuro por clase en <html> (el toggle se añade con el layout) */
 @custom-variant dark (&:where(.dark, .dark *));
