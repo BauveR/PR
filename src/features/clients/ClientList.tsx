@@ -26,6 +26,13 @@ export function ClientList({ clients }: { clients: Client[] }) {
             )}
           </div>
           <Link
+            to={`/clients/${client.id}/news`}
+            aria-label={fill(t.newsLabel, { name: client.name })}
+            className="rounded-lg px-2 py-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
+          >
+            {t.news}
+          </Link>
+          <Link
             to={`/clients/${client.id}/edit`}
             aria-label={fill(t.editLabel, { name: client.name })}
             className="rounded-lg px-2 py-1 text-sm font-medium text-accent underline-offset-4 hover:underline"

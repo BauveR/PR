@@ -20,3 +20,11 @@ describe('FormField', () => {
     expect(input).not.toHaveAttribute('aria-describedby')
   })
 })
+
+describe('TextAreaField', () => {
+  it('asocia etiqueta y ayuda al área de texto', async () => {
+    const { TextAreaField } = await import('./FormField')
+    render(<TextAreaField label="Enlaces" name="urls" required hint="Uno por línea" />)
+    expect(screen.getByRole('textbox', { name: 'Enlaces' })).toHaveAccessibleDescription('Uno por línea')
+  })
+})

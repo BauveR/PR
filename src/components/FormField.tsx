@@ -1,42 +1,29 @@
-import { useId, type InputHTMLAttributes } from 'react'
-import { useContent } from '@/content/useContent'
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import { FieldShell, fieldClass } from './FieldShell'
 
-interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
+interface Common {
   label: string
   name: string
   hint?: string | undefined
   error?: string | undefined
 }
+type InputProps = Common & Omit<InputHTMLAttributes<HTMLInputElement>, 'id'>
+type TextAreaProps = Common & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'>
 
-/** Campo de formulario con etiqueta, ayuda y error asociados (aria-describedby). */
-export function FormField({ label, hint, error, required, className = '', ...input }: Props) {
-  const id = useId()
-  const optional = useContent().common.optional
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
+/** Campo de texto con etiqueta, ayuda y error accesibles. */
+export function FormField({ label, hint, error, required, className = '', ...input }: InputProps) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-medium">
-        {required ? label : `${label} `}
-        {!required && <span className="font-normal text-ink-muted dark:text-paper/70">{`(${optional})`}</span>}
-      </label>
-      <input
-        id={id}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        className={`rounded-xl border border-ink/20 bg-white px-3 py-2 text-ink dark:bg-night dark:text-paper ${className}`}
-        {...input}
-      />
-      {hint && (
-        <p id={`${id}-hint`} className="text-sm text-ink-muted dark:text-paper/70">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} className="text-sm font-medium text-red-700 dark:text-red-300">
-          {error}
-        </p>
-      )}
-    </div>
+    <FieldShell label={label} required={required} hint={hint} error={error}>
+      {(a11y) => <input required={required} className={`${fieldClass} ${className}`} {...a11y} {...input} />}
+    </FieldShell>
+  )
+}
+
+/** Área de texto con etiqueta, ayuda y error accesibles. */
+export function TextAreaField({ label, hint, error, required, className = '', ...input }: TextAreaProps) {
+  return (
+    <FieldShell label={label} required={required} hint={hint} error={error}>
+      {(a11y) => <textarea required={required} className={`${fieldClass} ${className}`} {...a11y} {...input} />}
+    </FieldShell>
   )
 }

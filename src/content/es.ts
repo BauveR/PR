@@ -1,3 +1,4 @@
+import { newsES } from './news.es'
 import type { AppContent } from './types'
 
 export const es: AppContent = {
@@ -29,6 +30,8 @@ export const es: AppContent = {
     empty: 'Todavía no hay clientes. Crea el primero para empezar a registrar noticias.',
     edit: 'Editar',
     editLabel: 'Editar {name}',
+    news: 'Noticias',
+    newsLabel: 'Noticias de {name}',
     form: {
       newTitle: 'Nuevo cliente',
       editTitle: 'Editar cliente',
@@ -50,5 +53,6 @@ export const es: AppContent = {
       },
     },
   },
+  news: newsES,
   notFound: { title: 'Página no encontrada', body: 'La dirección no existe o ha cambiado.', backHome: 'Volver al inicio' },
 }

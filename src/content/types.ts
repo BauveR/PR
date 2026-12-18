@@ -20,6 +20,8 @@ export interface AppContent {
     empty: string
     edit: string
     editLabel: string
+    news: string
+    newsLabel: string
     form: {
       newTitle: string
       editTitle: string
@@ -35,5 +37,50 @@ export interface AppContent {
       errors: { name: string; reportEmail: string; brandColor: string; logoUrl: string; generic: string }
     }
   }
+  news: NewsContent
   notFound: { title: string; body: string; backHome: string }
+}
+
+export interface NewsContent {
+  title: string
+  back: string
+  add: {
+    title: string
+    urls: string
+    urlsHint: string
+    utmToggle: string
+    utmCampaign: string
+    utmHint: string
+    submit: string
+    submitting: string
+    result: string
+    resultFailed: string
+    errors: { empty: string; invalidLines: string; tooMany: string; utmCampaign: string; generic: string }
+  }
+  list: {
+    caption: string
+    empty: string
+    columns: { title: string; outlet: string; date: string; tracking: string; actions: string }
+    newTab: string
+    noDate: string
+    copy: string
+    copyLabel: string
+    copied: string
+    edit: string
+    editLabel: string
+    utm: string
+  }
+  edit: {
+    title: string
+    titleLabel: string
+    outlet: string
+    publishedAt: string
+    imageUrl: string
+    utmToggle: string
+    utmCampaign: string
+    save: string
+    saving: string
+    cancel: string
+    errors: { title: string; outlet: string; publishedAt: string; imageUrl: string; utmCampaign: string; generic: string }
+  }
 }

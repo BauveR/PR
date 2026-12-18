@@ -1,3 +1,4 @@
+import { newsCA } from './news.ca'
 import type { AppContent } from './types'
 
 export const ca: AppContent = {
@@ -29,6 +30,8 @@ export const ca: AppContent = {
     empty: 'Encara no hi ha clients. Crea el primer per començar a registrar notícies.',
     edit: 'Edita',
     editLabel: 'Edita {name}',
+    news: 'Notícies',
+    newsLabel: 'Notícies de {name}',
     form: {
       newTitle: 'Client nou',
       editTitle: 'Edita el client',
@@ -50,5 +53,6 @@ export const ca: AppContent = {
       },
     },
   },
+  news: newsCA,
   notFound: { title: 'Pàgina no trobada', body: "L'adreça no existeix o ha canviat.", backHome: "Torna a l'inici" },
 }

@@ -1,3 +1,4 @@
+import { slugify } from '../../../shared/text'
 import type { ClickEvent, Client, NewsLink } from '../../../shared/types'
 import { newId, newSlug } from '../ids'
 import { countryWeights, demoClients, demoOutlets, deviceWeights, referrerWeights } from './demoCatalog'
@@ -11,14 +12,6 @@ export interface DemoData {
   links: NewsLink[]
   clicks: ClickEvent[]
 }
-
-const slugify = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
 
 /** Clics desde la publicación hasta `now`, más concentrados en los primeros días. */
 function buildClicks(rnd: Random, link: NewsLink, published: number, now: number): ClickEvent[] {

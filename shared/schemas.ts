@@ -76,7 +76,9 @@ export const newsBatchInputSchema = z.object({
   utmCampaign: shortText(120).optional(),
 })
 
-export const newsLinkUpdateSchema = newsMetaSchema.partial().extend({ utmCampaign: shortText(120).optional() })
+/** PATCH de una noticia: campo presente = se actualiza; `utmCampaign: null` quita los UTM. */
+export const newsLinkUpdateSchema = newsMetaSchema.partial().extend({ utmCampaign: shortText(120).nullable().optional() })
+export const linksQuerySchema = z.object({ clientId: idSchema })
 
 export const metadataRequestSchema = z.object({ url: httpUrl })
 export const loginInputSchema = z.object({ password: z.string().min(1).max(200) })

@@ -1,3 +1,4 @@
+import { newsEN } from './news.en'
 import type { AppContent } from './types'
 
 export const en: AppContent = {
@@ -29,6 +30,8 @@ export const en: AppContent = {
     empty: 'No clients yet. Create the first one to start tracking news.',
     edit: 'Edit',
     editLabel: 'Edit {name}',
+    news: 'News',
+    newsLabel: 'News for {name}',
     form: {
       newTitle: 'New client',
       editTitle: 'Edit client',
@@ -50,5 +53,6 @@ export const en: AppContent = {
       },
     },
   },
+  news: newsEN,
   notFound: { title: 'Page not found', body: 'The address does not exist or has changed.', backHome: 'Back to home' },
 }
