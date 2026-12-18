@@ -1,0 +1,26 @@
+# Dependencias y builds
+node_modules
+dist
+coverage
+.vercel
+*.tsbuildinfo
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datos locales (JsonStorage)
+.data
+
+# Documentos de trabajo locales (no se publican)
+RULES.md
+PROMPT_MVP.md
+
+# Sistema / editor
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
