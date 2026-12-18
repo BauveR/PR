@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
+import { RouteFallback } from './RouteFallback'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { ClientFormPage } from '@/features/clients/ClientFormPage'
@@ -7,6 +9,9 @@ import { ClientNewsPage } from '@/features/news/ClientNewsPage'
 import { NewsLinkEditPage } from '@/features/news/NewsLinkEditPage'
 import { AppLayout } from './AppLayout'
 import { NotFoundPage } from './NotFoundPage'
+
+// Recharts solo se descarga al abrir un dashboard
+const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })))
 
 export function AppRoutes() {
   return (
@@ -21,6 +26,7 @@ export function AppRoutes() {
       >
         <Route index element={<ClientsPage />} />
         <Route path="clients/new" element={<ClientFormPage />} />
+        <Route path="clients/:clientId" element={<Suspense fallback={<RouteFallback />}><DashboardPage /></Suspense>} />
         <Route path="clients/:clientId/edit" element={<ClientFormPage />} />
         <Route path="clients/:clientId/news" element={<ClientNewsPage />} />
         <Route path="clients/:clientId/news/:linkId/edit" element={<NewsLinkEditPage />} />

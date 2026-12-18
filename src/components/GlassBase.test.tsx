@@ -13,7 +13,12 @@ describe('componentes base de cristal', () => {
 
   it('Heading usa el nivel indicado', () => {
     render(<Heading level={2}>Título</Heading>)
-    expect(screen.getByRole('heading', { level: 2, name: 'Título' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Título' })).toHaveClass('font-display')
+  })
+
+  it('Heading puede tener el aspecto de otro nivel sin cambiar su semántica', () => {
+    render(<Heading level={2} look={3}>Panel</Heading>)
+    expect(screen.getByRole('heading', { level: 2, name: 'Panel' })).not.toHaveClass('font-display')
   })
 
   it('Section asocia su título y muestra descripción y acciones', async () => {

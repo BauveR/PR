@@ -17,6 +17,7 @@ describe('ClientList', () => {
     expect(within(items[0] as HTMLElement).queryByText(t.common.demoBadge)).not.toBeInTheDocument()
     expect(within(items[1] as HTMLElement).getByText(t.common.demoBadge)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Editar Real SA' })).toHaveAttribute('href', `/clients/${real.id}/edit`)
+    expect(screen.getByRole('link', { name: 'Panel de Real SA' })).toHaveAttribute('href', `/clients/${real.id}`)
     expect(screen.getByRole('link', { name: 'Noticias de Real SA' })).toHaveAttribute('href', `/clients/${real.id}/news`)
     expect(await axe(container)).toHaveNoViolations()
   })

@@ -1,0 +1,46 @@
+import type { DashboardContent } from './types'
+
+export const dashboardEN: DashboardContent = {
+  title: '{client} dashboard',
+  manageNews: 'Manage news',
+  back: 'Back to clients',
+  filter: {
+    legend: 'Period',
+    last7: 'Last 7 days',
+    last30: 'Last 30 days',
+    last90: 'Last 90 days',
+    from: 'From',
+    to: 'To',
+    apply: 'Apply dates',
+    invalid: 'The start date cannot be after the end date (up to 366 days).',
+  },
+  kpis: {
+    news: 'Published news',
+    clicks: 'Clicks in the period',
+    last7: 'Clicks in the last 7 days',
+    top: 'Most clicked news',
+    topDetail: { one: '{clicks} click on {outlet}', other: '{clicks} clicks on {outlet}' },
+    none: 'No clicks yet',
+  },
+  charts: {
+    byDay: 'Clicks per day',
+    devices: 'Devices',
+    countries: 'Countries',
+    showTable: 'Show as table',
+    hideTable: 'Show chart',
+    date: 'Date',
+    clicks: 'Clicks',
+    device: 'Device',
+    country: 'Country',
+  },
+  rankings: {
+    news: 'Most clicked news',
+    outlets: 'Most clicked outlets',
+    newsCount: { one: '{count} news item', other: '{count} news items' },
+    clicks: { one: '{count} click', other: '{count} clicks' },
+    empty: 'No clicks in this period yet.',
+  },
+  devices: { mobile: 'Mobile', desktop: 'Desktop', tablet: 'Tablet' },
+  unknownCountry: 'Unknown',
+  bots: { one: '{count} visit from bots and link previews was excluded.', other: '{count} visits from bots and link previews were excluded.' },
+}

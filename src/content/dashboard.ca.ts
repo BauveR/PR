@@ -1,0 +1,46 @@
+import type { DashboardContent } from './types'
+
+export const dashboardCA: DashboardContent = {
+  title: 'Tauler de {client}',
+  manageNews: 'Gestiona les notícies',
+  back: 'Torna als clients',
+  filter: {
+    legend: 'Període',
+    last7: 'Últims 7 dies',
+    last30: 'Últims 30 dies',
+    last90: 'Últims 90 dies',
+    from: 'Des de',
+    to: 'Fins a',
+    apply: 'Aplica les dates',
+    invalid: 'La data inicial no pot ser posterior a la final (màxim 366 dies).',
+  },
+  kpis: {
+    news: 'Notícies publicades',
+    clicks: 'Clics en el període',
+    last7: 'Clics en els últims 7 dies',
+    top: 'Notícia amb més clics',
+    topDetail: { one: '{clicks} clic a {outlet}', other: '{clicks} clics a {outlet}' },
+    none: 'Encara sense clics',
+  },
+  charts: {
+    byDay: 'Clics per dia',
+    devices: 'Dispositius',
+    countries: 'Països',
+    showTable: 'Mostra com a taula',
+    hideTable: 'Mostra el gràfic',
+    date: 'Data',
+    clicks: 'Clics',
+    device: 'Dispositiu',
+    country: 'País',
+  },
+  rankings: {
+    news: 'Notícies amb més clics',
+    outlets: 'Mitjans amb més clics',
+    newsCount: { one: '{count} notícia', other: '{count} notícies' },
+    clicks: { one: '{count} clic', other: '{count} clics' },
+    empty: 'Encara no hi ha clics en aquest període.',
+  },
+  devices: { mobile: 'Mòbil', desktop: 'Escriptori', tablet: 'Tauleta' },
+  unknownCountry: 'Desconegut',
+  bots: { one: "S'ha descartat {count} visita de bots i previsualitzacions d'enllaços.", other: "S'han descartat {count} visites de bots i previsualitzacions d'enllaços." },
+}

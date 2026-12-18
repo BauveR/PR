@@ -1,0 +1,46 @@
+import type { DashboardContent } from './types'
+
+export const dashboardES: DashboardContent = {
+  title: 'Panel de {client}',
+  manageNews: 'Gestionar noticias',
+  back: 'Volver a clientes',
+  filter: {
+    legend: 'Periodo',
+    last7: 'Últimos 7 días',
+    last30: 'Últimos 30 días',
+    last90: 'Últimos 90 días',
+    from: 'Desde',
+    to: 'Hasta',
+    apply: 'Aplicar fechas',
+    invalid: 'La fecha inicial no puede ser posterior a la final (máximo 366 días).',
+  },
+  kpis: {
+    news: 'Noticias publicadas',
+    clicks: 'Clics en el periodo',
+    last7: 'Clics en los últimos 7 días',
+    top: 'Noticia con más clics',
+    topDetail: { one: '{clicks} clic en {outlet}', other: '{clicks} clics en {outlet}' },
+    none: 'Todavía sin clics',
+  },
+  charts: {
+    byDay: 'Clics por día',
+    devices: 'Dispositivos',
+    countries: 'Países',
+    showTable: 'Ver como tabla',
+    hideTable: 'Ver gráfica',
+    date: 'Fecha',
+    clicks: 'Clics',
+    device: 'Dispositivo',
+    country: 'País',
+  },
+  rankings: {
+    news: 'Noticias con más clics',
+    outlets: 'Medios con más clics',
+    newsCount: { one: '{count} noticia', other: '{count} noticias' },
+    clicks: { one: '{count} clic', other: '{count} clics' },
+    empty: 'Aún no hay clics en este periodo.',
+  },
+  devices: { mobile: 'Móvil', desktop: 'Escritorio', tablet: 'Tablet' },
+  unknownCountry: 'Desconocido',
+  bots: { one: 'Se ha descartado {count} visita de bots y vistas previas de enlaces.', other: 'Se han descartado {count} visitas de bots y vistas previas de enlaces.' },
+}

@@ -1,3 +1,4 @@
+import { dashboardEN } from './dashboard.en'
 import { newsEN } from './news.en'
 import type { AppContent } from './types'
 
@@ -32,6 +33,8 @@ export const en: AppContent = {
     editLabel: 'Edit {name}',
     news: 'News',
     newsLabel: 'News for {name}',
+    dashboard: 'Dashboard',
+    dashboardLabel: '{name} dashboard',
     form: {
       newTitle: 'New client',
       editTitle: 'Edit client',
@@ -54,5 +57,6 @@ export const en: AppContent = {
     },
   },
   news: newsEN,
+  dashboard: dashboardEN,
   notFound: { title: 'Page not found', body: 'The address does not exist or has changed.', backHome: 'Back to home' },
 }

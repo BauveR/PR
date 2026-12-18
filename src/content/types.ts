@@ -1,3 +1,4 @@
+import type { DashboardContent } from './dashboard.types'
 export type Locale = 'es' | 'ca' | 'en'
 
 export interface AppContent {
@@ -22,6 +23,8 @@ export interface AppContent {
     editLabel: string
     news: string
     newsLabel: string
+    dashboard: string
+    dashboardLabel: string
     form: {
       newTitle: string
       editTitle: string
@@ -38,6 +41,7 @@ export interface AppContent {
     }
   }
   news: NewsContent
+  dashboard: DashboardContent
   notFound: { title: string; body: string; backHome: string }
 }
 
@@ -84,3 +88,5 @@ export interface NewsContent {
     errors: { title: string; outlet: string; publishedAt: string; imageUrl: string; utmCampaign: string; generic: string }
   }
 }
+
+export type { DashboardContent }

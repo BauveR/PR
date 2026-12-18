@@ -1,0 +1,22 @@
+/*
+ * Gráficas: ejes y rejilla recesivos con las tintas de texto; las marcas usan currentColor (acento).
+ * Recharts escribe `fill` en línea, así que los textos reciben estas variables como props.
+ */
+:root {
+  --chart-axis: var(--color-ink-muted);
+  --chart-value: var(--color-ink);
+  --chart-grid: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --chart-surface: var(--color-paper);
+}
+.dark {
+  --chart-axis: color-mix(in oklab, var(--color-paper) 75%, transparent);
+  --chart-value: var(--color-paper);
+  --chart-grid: color-mix(in oklab, var(--color-paper) 12%, transparent);
+  --chart-surface: var(--color-night);
+}
+.chart .recharts-cartesian-grid line {
+  stroke: var(--chart-grid);
+}
+.chart .recharts-active-dot circle {
+  stroke: var(--chart-surface);
+}

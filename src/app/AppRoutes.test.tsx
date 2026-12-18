@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import { content } from '@/content'
+import { makeClient } from '@/test/factories'
 import { adminSession, anonymousSession, mockFetch } from '@/test/fetch'
 import { renderWithProviders } from '@/test/render'
 import { AppRoutes } from './AppRoutes'
@@ -18,6 +19,12 @@ describe('AppRoutes', () => {
     renderWithProviders(<AppRoutes />, { route: '/' })
     expect(await screen.findByRole('heading', { name: t.clients.title })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: t.layout.mainNav })).toBeInTheDocument()
+  })
+
+  it('carga el dashboard del cliente de forma diferida', async () => {
+    mockFetch({ ...adminSession, 'GET /api/clients/c1': { body: makeClient({ id: 'c1', name: 'Acme' }) } })
+    renderWithProviders(<AppRoutes />, { route: '/clients/c1' })
+    expect(await screen.findByRole('heading', { level: 1, name: 'Panel de Acme' })).toBeInTheDocument()
   })
 
   it('muestra la página 404 en rutas desconocidas', async () => {

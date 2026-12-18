@@ -2,6 +2,7 @@
 @import './fonts.css';
 @import './glass.css';
 @import './background.css';
+@import './charts.css';
 @import 'lenis/dist/lenis.css';
 
 @custom-variant dark (&:where(.dark, .dark *));

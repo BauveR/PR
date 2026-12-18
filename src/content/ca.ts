@@ -1,3 +1,4 @@
+import { dashboardCA } from './dashboard.ca'
 import { newsCA } from './news.ca'
 import type { AppContent } from './types'
 
@@ -32,6 +33,8 @@ export const ca: AppContent = {
     editLabel: 'Edita {name}',
     news: 'Notícies',
     newsLabel: 'Notícies de {name}',
+    dashboard: 'Tauler',
+    dashboardLabel: 'Tauler de {name}',
     form: {
       newTitle: 'Client nou',
       editTitle: 'Edita el client',
@@ -54,5 +57,6 @@ export const ca: AppContent = {
     },
   },
   news: newsCA,
+  dashboard: dashboardCA,
   notFound: { title: 'Pàgina no trobada', body: "L'adreça no existeix o ha canviat.", backHome: "Torna a l'inici" },
 }

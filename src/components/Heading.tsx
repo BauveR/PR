@@ -8,16 +8,18 @@ const STYLES = {
 
 interface Props {
   level: keyof typeof STYLES
+  /** Estilo visual si difiere del nivel semántico (p. ej. h2 con aspecto de título de panel). */
+  look?: keyof typeof STYLES
   id?: string | undefined
   className?: string
   children: ReactNode
 }
 
 /** Escala tipográfica: titulares en Newsreader, subtítulos de panel en Inter. */
-export function Heading({ level, id, className = '', children }: Props) {
+export function Heading({ level, look = level, id, className = '', children }: Props) {
   const Tag = `h${level}` as const
   return (
-    <Tag id={id} className={`${STYLES[level]} ${className}`}>
+    <Tag id={id} className={`${STYLES[look]} ${className}`}>
       {children}
     </Tag>
   )

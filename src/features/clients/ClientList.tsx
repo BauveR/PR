@@ -27,6 +27,9 @@ export function ClientList({ clients }: { clients: Client[] }) {
           <div className="flex flex-wrap items-center gap-1">
             {client.demo && <DemoBadge />}
             <span className="ml-auto flex gap-1">
+              <Link to={`/clients/${client.id}`} aria-label={fill(t.dashboardLabel, { name: client.name })} className={linkClass}>
+                {t.dashboard}
+              </Link>
               <Link to={`/clients/${client.id}/news`} aria-label={fill(t.newsLabel, { name: client.name })} className={linkClass}>
                 {t.news}
               </Link>
