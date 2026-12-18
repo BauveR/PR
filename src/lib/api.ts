@@ -15,6 +15,9 @@ interface ApiOptions {
   body?: unknown
 }
 
+/** Evento global cuando la API responde 401: la sesión ha caducado. */
+export const SESSION_EXPIRED_EVENT = 'pr:session-expired'
+
 /** Llama a `/api/*` con JSON y la cookie de sesión. Lanza `ApiError` si la respuesta no es OK. */
 export async function apiFetch<T = void>(path: string, { method = 'GET', body }: ApiOptions = {}): Promise<T> {
   const init: RequestInit = { method, credentials: 'same-origin' }
@@ -24,6 +27,7 @@ export async function apiFetch<T = void>(path: string, { method = 'GET', body }:
   }
   const res = await fetch(path, init)
   if (!res.ok) {
+    if (res.status === 401 && path !== '/api/session') window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
     const data = (await res.json().catch(() => ({}))) as { error?: string; fields?: Record<string, string> }
     throw new ApiError(res.status, data.error ?? 'unknown_error', data.fields)
   }

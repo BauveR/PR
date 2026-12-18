@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
+import { apiFetch } from '@/lib/api'
 import { adminSession, anonymousSession, mockFetch } from '@/test/fetch'
 import { SessionProvider } from './SessionProvider'
 import { useSession } from './sessionContext'
@@ -27,6 +28,14 @@ describe('SessionProvider', () => {
     await act(() => result.current.login('clave'))
     expect(result.current.status).toBe('authenticated')
     await act(() => result.current.logout())
+    expect(result.current.status).toBe('anonymous')
+  })
+
+  it('vuelve a anónimo si la API avisa de que la sesión ha caducado', async () => {
+    mockFetch({ ...adminSession, 'GET /api/clients': { status: 401, body: { error: 'unauthorized' } } })
+    const { result } = renderHook(() => useSession(), { wrapper })
+    await waitFor(() => expect(result.current.status).toBe('authenticated'))
+    await act(() => apiFetch('/api/clients').catch(() => undefined))
     expect(result.current.status).toBe('anonymous')
   })
 

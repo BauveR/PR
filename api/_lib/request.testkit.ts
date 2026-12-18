@@ -28,3 +28,9 @@ export function makeRequest(method: string, path: string, opts: Options = {}): R
 
 /** Extrae `nombre=valor` de una cabecera Set-Cookie para reenviarla. */
 export const cookieFrom = (res: Response) => res.headers.get('set-cookie')?.split(';')[0] ?? ''
+
+/** Petición con sesión de administrador válida (requiere stubAuthEnv). */
+export async function adminCookie(): Promise<string> {
+  const { createSessionCookie } = await import('./session')
+  return createSessionCookie(makeRequest('POST', '/api/session')).split(';')[0] ?? ''
+}

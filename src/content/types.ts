@@ -12,6 +12,28 @@ export interface AppContent {
     checking: string
     errors: { invalidCredentials: string; generic: string }
   }
-  clients: { title: string }
+  common: { demoBadge: string; loading: string; loadError: string; retry: string; optional: string }
+  clients: {
+    title: string
+    intro: string
+    newClient: string
+    empty: string
+    edit: string
+    editLabel: string
+    form: {
+      newTitle: string
+      editTitle: string
+      name: string
+      reportEmail: string
+      reportEmailHint: string
+      brandColor: string
+      logoUrl: string
+      logoUrlHint: string
+      save: string
+      saving: string
+      cancel: string
+      errors: { name: string; reportEmail: string; brandColor: string; logoUrl: string; generic: string }
+    }
+  }
   notFound: { title: string; body: string; backHome: string }
 }
