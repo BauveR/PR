@@ -36,10 +36,13 @@ Registro breve de las decisiones tomadas al iniciar el proyecto (2026-12-18).
   de `vercel dev` ni de iniciar sesión en Vercel.
 - Los tests llaman a las funciones con `new Request(...)` directamente.
 
-## 6. Ramas y commits
+## 6. Ramas, commits y despliegue
 
 - Una rama `feature/<fase>` por fase, un commit por paso (Conventional Commits).
-- Los PR a `main` se abren desde GitHub (o con `gh` si se instala).
+- **Vercel despliega desde `develop`**: las ramas `feature/*` abren PR a `develop`.
+  `main` recibe merges desde `develop` cuando se cierra una versión.
+- La CI se ejecuta en los PR a `develop` y a `main`; Dependabot apunta a `develop`.
+- Los PR se abren desde GitHub (o con `gh` si se instala).
 
 ## 7. Versiones
 
