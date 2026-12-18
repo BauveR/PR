@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { daysInRange, MAX_RANGE_DAYS } from './dates'
 import {
   countryCode,
   deliveryStatus,
@@ -88,3 +89,4 @@ export const sendReportInputSchema = z.object({ clientId: idSchema, to: email.op
 export const dateRangeSchema = z
   .object({ from: isoDate, to: isoDate })
   .refine((r) => r.from <= r.to, { message: 'from must be before or equal to to', path: ['from'] })
+  .refine((r) => daysInRange(r) <= MAX_RANGE_DAYS, { message: 'range too long', path: ['to'] })
