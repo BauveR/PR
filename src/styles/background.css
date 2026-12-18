@@ -1,0 +1,46 @@
+/*
+ * Fondo de tintas de imprenta (cian, magenta, amarillo) que se mueven despacio
+ * detrás del cristal. Solo transform/opacity; el desenfoque es estático.
+ */
+.ink-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(160deg, #f4f7fb 0%, var(--color-paper) 55%, #e6ecf4 100%);
+}
+
+.dark .ink-background {
+  background: linear-gradient(160deg, #13243a 0%, var(--color-night) 60%, #0a1422 100%);
+}
+
+.ink-blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: ink-drift 48s ease-in-out infinite alternate;
+}
+
+.dark .ink-blob { opacity: 0.3; }
+
+.ink-blob--cyan { background: var(--color-ink-cyan); top: -14vmax; left: -10vmax; }
+.ink-blob--magenta { background: var(--color-ink-magenta); top: 18vh; right: -16vmax; animation-duration: 56s; animation-delay: -12s; }
+.ink-blob--yellow { background: var(--color-ink-yellow); bottom: -20vmax; left: 22vw; animation-duration: 64s; animation-delay: -30s; }
+
+/* Pestaña oculta: se pausa (lo marca AnimatedBackground) */
+.ink-background[data-paused='true'] .ink-blob { animation-play-state: paused; }
+
+@keyframes ink-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-4vmax, 7vmax, 0) scale(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-blob { animation: none; }
+}

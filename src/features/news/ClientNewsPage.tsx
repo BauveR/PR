@@ -1,6 +1,7 @@
 import type { Client, NewsLink } from '@shared/types'
 import { Link, useParams } from 'react-router'
 import { ResourceStatus } from '@/components/ResourceStatus'
+import { Heading } from '@/components/Heading'
 import { useContent } from '@/content/useContent'
 import { useApiResource } from '@/hooks/useApiResource'
 import { fill } from '@/lib/format'
@@ -20,7 +21,7 @@ export function ClientNewsPage() {
         {t.back}
       </Link>
       <ResourceStatus state={client.state} onRetry={client.reload}>
-        {(c) => <h1 className="text-3xl font-semibold tracking-tight">{fill(t.title, { client: c.name })}</h1>}
+        {(c) => <Heading level={1}>{fill(t.title, { client: c.name })}</Heading>}
       </ResourceStatus>
       <NewsBatchForm clientId={clientId} onCreated={links.reload} />
       <ResourceStatus state={links.state} onRetry={links.reload}>

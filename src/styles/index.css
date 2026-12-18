@@ -1,20 +1,41 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './glass.css';
+@import './background.css';
 @import 'lenis/dist/lenis.css';
 
-/* Modo oscuro por clase en <html> (el toggle se añade con el layout) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
-  --color-ink: oklch(0.21 0.02 265);
-  --color-ink-muted: oklch(0.42 0.02 265);
-  --color-paper: oklch(0.98 0.005 265);
-  --color-night: oklch(0.17 0.02 265);
-  --color-accent: oklch(0.5 0.19 265);
+  --color-ink: #13233a;
+  --color-ink-muted: #44546b;
+  --color-paper: #eef2f7;
+  --color-night: #0e1a2b;
+  /* Fondo de botones: blanco encima con 5.6:1 en ambos modos */
+  --color-action: #0a6e8a;
+  /* Tintas de imprenta del fondo animado */
+  --color-ink-cyan: #5ec8e5;
+  --color-ink-magenta: #e46fa8;
+  --color-ink-yellow: #f2c94c;
 
-  --radius-glass: 1.5rem;
+  --radius-panel: 1.75rem;
+  --radius-control: 0.75rem;
+}
+
+/* Enlaces y texto de acento: cambian con el tema para mantener ≥ 4.5:1 */
+@theme inline {
+  --color-accent: var(--accent);
+}
+
+:root {
+  --accent: #0a6e8a;
+}
+
+.dark {
+  --accent: #7dd6ee;
 }
 
 @layer base {
@@ -28,5 +49,10 @@
   html.dark {
     background-color: var(--color-night);
     color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }

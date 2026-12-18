@@ -3,7 +3,7 @@ import type { AppContent } from './types'
 
 export const en: AppContent = {
   app: { name: 'PR Monitor', tagline: "Measure the impact of your clients' news coverage" },
-  layout: { skipLink: 'Skip to content', mainNav: 'Main navigation', clients: 'Clients', logout: 'Log out' },
+  layout: { skipLink: 'Skip to content', mainNav: 'Main navigation', clients: 'Clients', logout: 'Log out', darkMode: 'Dark mode' },
   auth: {
     title: 'Admin access',
     intro: "Enter the agency password to manage clients and reports.",

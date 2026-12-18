@@ -1,6 +1,8 @@
 import type { Client, ClientInput } from '@shared/types'
 import { useNavigate, useParams } from 'react-router'
+import { GlassPanel } from '@/components/GlassPanel'
 import { ResourceStatus } from '@/components/ResourceStatus'
+import { Heading } from '@/components/Heading'
 import { useContent } from '@/content/useContent'
 import { useApiResource } from '@/hooks/useApiResource'
 import { apiFetch } from '@/lib/api'
@@ -26,14 +28,16 @@ export function ClientFormPage() {
     await navigate('/')
   }
   const form = (initial?: ClientInput) => (
-    <ClientForm initial={initial} onSubmit={save} onCancel={() => void navigate('/')} />
+    <GlassPanel className="max-w-xl">
+      <ClientForm initial={initial} onSubmit={save} onCancel={() => void navigate('/')} />
+    </GlassPanel>
   )
 
   return (
     <section aria-labelledby="client-form-title" className="flex flex-col gap-6">
-      <h1 id="client-form-title" className="text-3xl font-semibold tracking-tight">
+      <Heading level={1} id="client-form-title">
         {clientId ? t.editTitle : t.newTitle}
-      </h1>
+      </Heading>
       {clientId ? (
         <ResourceStatus state={state} onRetry={reload}>
           {(client) => form(toInput(client))}

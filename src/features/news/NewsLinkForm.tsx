@@ -63,10 +63,10 @@ export function NewsLinkForm({ link, onSubmit, onCancel }: Props) {
       {utm && <FormField label={t.utmCampaign} name="utmCampaign" required maxLength={120} defaultValue={link.utm?.campaign} error={errors.utmCampaign} />}
       {errors.form && <p role="alert" className="font-medium text-red-700 dark:text-red-300">{errors.form}</p>}
       <div className="flex gap-3">
-        <button type="submit" disabled={pending} className="rounded-xl bg-accent px-4 py-2 font-semibold text-white disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-control bg-action px-4 py-2 font-semibold text-white disabled:opacity-60">
           {pending ? t.saving : t.save}
         </button>
-        <button type="button" onClick={onCancel} className="rounded-xl border border-ink/20 px-4 py-2 font-medium">
+        <button type="button" onClick={onCancel} className="rounded-control border border-ink/20 px-4 py-2 font-medium">
           {t.cancel}
         </button>
       </div>

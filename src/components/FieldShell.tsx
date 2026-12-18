@@ -41,4 +41,4 @@ export function FieldShell({ label, required, hint, error, children }: Props) {
   )
 }
 
-export const fieldClass = 'rounded-xl border border-ink/20 bg-white px-3 py-2 text-ink dark:bg-night dark:text-paper'
+export const fieldClass = 'rounded-control border border-ink/25 bg-white px-3 py-2 text-ink dark:border-paper/30 dark:bg-night dark:text-paper'

@@ -54,4 +54,9 @@ export default tseslint.config(
     files: ['api/**/*.ts'],
     rules: { 'no-restricted-imports': ['error', aliasBan] },
   },
+  {
+    files: ['public/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
+    rules: { 'no-var': 'off' },
+  },
 )

@@ -26,6 +26,8 @@ describe('AppLayout', () => {
     expect(screen.getByRole('link', { name: t.layout.skipLink })).toHaveAttribute('href', '#main')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
     expect(screen.getByRole('link', { name: t.layout.clients })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('button', { name: t.layout.darkMode })).toBeInTheDocument()
+    expect(screen.getByTestId('ink-background')).toBeInTheDocument()
     expect(await axe(container)).toHaveNoViolations()
   })
 

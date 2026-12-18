@@ -1,0 +1,42 @@
+/*
+ * Liquid glass: solo para paneles y barras, nunca para listas largas ni tablas.
+ * Capa de fondo suficientemente opaca para mantener ≥ 4.5:1 sobre cualquier tinta.
+ */
+:root {
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-highlight: rgb(255 255 255 / 0.95);
+  --glass-shadow: rgb(19 35 58 / 0.28);
+}
+
+.dark {
+  --glass-bg: rgb(16 30 50 / 0.6);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-highlight: rgb(255 255 255 / 0.2);
+  --glass-shadow: rgb(0 0 0 / 0.55);
+}
+
+@utility glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 40px -24px var(--glass-shadow);
+}
+
+/* Sin backdrop-filter o con transparencia reducida: panel casi opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgb(255 255 255 / 0.94); }
+  .dark { --glass-bg: rgb(16 30 50 / 0.96); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: rgb(255 255 255 / 0.96); }
+  .dark { --glass-bg: rgb(16 30 50 / 0.97); }
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

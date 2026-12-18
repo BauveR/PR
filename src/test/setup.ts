@@ -11,6 +11,8 @@ expect.extend(matchers)
 beforeEach(() => {
   vi.clearAllMocks()
   installBrowserMocks()
+  localStorage.clear()
+  document.documentElement.className = ''
   // Ningún test hace peticiones reales: cada test define sus respuestas con mockFetch()
   mockFetch({})
 })

@@ -2,6 +2,7 @@ import { parseUrlLines } from '@shared/links'
 import { MAX_LINKS_PER_BATCH } from '@shared/schemas'
 import { useId, useState, type FormEvent } from 'react'
 import { FormField, TextAreaField } from '@/components/FormField'
+import { GlassPanel } from '@/components/GlassPanel'
 import { useContent } from '@/content/useContent'
 import { apiFetch } from '@/lib/api'
 import { fill } from '@/lib/format'
@@ -49,7 +50,7 @@ export function NewsBatchForm({ clientId, onCreated }: { clientId: string; onCre
   }
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-4">
+    <GlassPanel as="section" aria-labelledby={headingId} className="flex flex-col gap-4">
       <h2 id={headingId} className="text-xl font-semibold">{t.title}</h2>
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <TextAreaField label={t.urls} name="urls" required rows={5} spellCheck={false} className="font-mono text-sm"
@@ -61,12 +62,12 @@ export function NewsBatchForm({ clientId, onCreated }: { clientId: string; onCre
         {utm && <FormField label={t.utmCampaign} name="utmCampaign" required maxLength={120} hint={t.utmHint} error={errors.utmCampaign} />}
         {errors.form && <p role="alert" className="font-medium text-red-700 dark:text-red-300">{errors.form}</p>}
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" disabled={pending} className="rounded-xl bg-accent px-4 py-2 font-semibold text-white disabled:opacity-60">
+          <button type="submit" disabled={pending} className="rounded-control bg-action px-4 py-2 font-semibold text-white disabled:opacity-60">
             {pending ? t.submitting : t.submit}
           </button>
           <p role="status" className="text-sm">{result}</p>
         </div>
       </form>
-    </section>
+    </GlassPanel>
   )
 }

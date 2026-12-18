@@ -2,7 +2,7 @@ export type Locale = 'es' | 'ca' | 'en'
 
 export interface AppContent {
   app: { name: string; tagline: string }
-  layout: { skipLink: string; mainNav: string; clients: string; logout: string }
+  layout: { skipLink: string; mainNav: string; clients: string; logout: string; darkMode: string }
   auth: {
     title: string
     intro: string
