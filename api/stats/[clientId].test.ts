@@ -2,7 +2,8 @@ import { makeClick, makeClient, makeLink } from '../../src/test/factories'
 import { adminCookie, makeRequest, stubAuthEnv } from '../_lib/request.testkit'
 import { createFailingStorage } from '../_lib/storage/failingStorage.testkit'
 import { createMemoryStorage } from '../_lib/storage/MemoryStorage'
-import { createStatsHandlers, readRange } from './[clientId]'
+import { readRange } from '../_lib/range'
+import { createStatsHandlers } from './[clientId]'
 
 const client = makeClient()
 const link = makeLink({ clientId: client.id })

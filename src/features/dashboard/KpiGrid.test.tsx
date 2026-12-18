@@ -15,7 +15,7 @@ describe('KpiGrid', () => {
   })
 
   it('usa el singular con un solo clic', () => {
-    const top = { id: 'l1', title: 'Noticia', outlet: 'Diario Uno', url: 'https://diario.example/n', slug: 'abc12345', clicks: 1 }
+    const top = { id: 'l1', title: 'Noticia', outlet: 'Diario Uno', url: 'https://diario.example/n', clicks: 1 }
     renderWithProviders(<KpiGrid stats={{ ...makeStats(), topLink: top }} />)
     expect(screen.getByText('1 clic en Diario Uno')).toBeInTheDocument()
   })

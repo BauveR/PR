@@ -8,5 +8,6 @@
       "@shared/*": ["./shared/*"]
     }
   },
-  "include": ["api", "shared", "scripts"]
+  "include": ["api", "shared", "scripts"],
+  "exclude": ["**/* ?.*", "**/* ?/**"]
 }

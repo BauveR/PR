@@ -27,6 +27,12 @@ describe('AppRoutes', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Panel de Acme' })).toBeInTheDocument()
   })
 
+  it('el reporte es público y se carga de forma diferida', async () => {
+    mockFetch({ ...anonymousSession, 'GET /api/reports/c1?token=t': { status: 404 } })
+    renderWithProviders(<AppRoutes />, { route: '/report/c1?token=t' })
+    expect(await screen.findByRole('heading', { name: t.report.invalid.title })).toBeInTheDocument()
+  })
+
   it('muestra la página 404 en rutas desconocidas', async () => {
     renderWithProviders(<AppRoutes />, { route: '/no-existe' })
     expect(await screen.findByRole('heading', { name: t.notFound.title })).toBeInTheDocument()

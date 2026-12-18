@@ -15,7 +15,8 @@ const aliasBan = {
 }
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', '.vercel', 'node_modules'] },
+  // Copias en conflicto de iCloud/Finder ("archivo 2.ts"): nunca son código del proyecto
+  { ignores: ['dist', 'coverage', '.vercel', 'node_modules', '**/* [0-9].*', '**/* [0-9]/**'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

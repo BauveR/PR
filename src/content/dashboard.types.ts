@@ -4,6 +4,8 @@ export interface Plural {
   other: string
 }
 
+import type { ReportLinkContent } from './report.types'
+
 export interface DashboardContent {
   title: string
   manageNews: string
@@ -25,4 +27,5 @@ export interface DashboardContent {
   devices: { mobile: string; desktop: string; tablet: string }
   unknownCountry: string
   bots: Plural
+  reportLink: ReportLinkContent
 }

@@ -1,4 +1,5 @@
 import type { DashboardContent } from './dashboard.types'
+import type { ReportContent } from './report.types'
 export type Locale = 'es' | 'ca' | 'en'
 
 export interface AppContent {
@@ -42,6 +43,7 @@ export interface AppContent {
   }
   news: NewsContent
   dashboard: DashboardContent
+  report: ReportContent
   notFound: { title: string; body: string; backHome: string }
 }
 

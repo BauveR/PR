@@ -11,6 +11,7 @@ import { fill, plural } from '@/lib/format'
 import { DashboardPanels } from './DashboardPanels'
 import { DateRangeFilter } from './DateRangeFilter'
 import { KpiGrid } from './KpiGrid'
+import { ReportLinkPanel } from './ReportLinkPanel'
 import { useDateRange } from './useDateRange'
 
 const linkClass = 'text-sm font-medium text-accent underline-offset-4 hover:underline'
@@ -47,6 +48,7 @@ export function DashboardPage() {
           </>
         )}
       </ResourceStatus>
+      <ReportLinkPanel clientId={clientId} range={range} />
     </div>
   )
 }

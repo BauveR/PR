@@ -12,11 +12,14 @@ import { NotFoundPage } from './NotFoundPage'
 
 // Recharts solo se descarga al abrir un dashboard
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const ReportPage = lazy(() => import('@/features/report/ReportPage').then((m) => ({ default: m.ReportPage })))
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      {/* Público: el acceso lo da el token firmado del enlace, no la sesión */}
+      <Route path="/report/:clientId" element={<Suspense fallback={<RouteFallback />}><ReportPage /></Suspense>} />
       <Route
         element={
           <RequireAuth>

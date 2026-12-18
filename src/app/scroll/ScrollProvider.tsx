@@ -27,13 +27,16 @@ function startLenis(LenisCtor: typeof Lenis): { lenis: Lenis; stop: () => void }
   }
 }
 
-/** Monta Lenis una sola vez para toda la app. Con movimiento reducido no se carga. */
+/** El reporte público es un documento para leer e imprimir: scroll nativo, sin Lenis. */
+const isReportPage = () => window.location.pathname.startsWith('/report/')
+
+/** Monta Lenis una sola vez para toda la app. Con movimiento reducido o en el reporte no se carga. */
 export function ScrollProvider({ children }: { children: ReactNode }) {
   const reducedMotion = usePrefersReducedMotion()
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion || isReportPage()) return
     let stop: (() => void) | undefined
     let cancelled = false
     void import('lenis').then(({ default: LenisCtor }) => {

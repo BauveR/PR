@@ -1,4 +1,5 @@
 import { dashboardCA } from './dashboard.ca'
+import { reportCA } from './report.ca'
 import { newsCA } from './news.ca'
 import type { AppContent } from './types'
 
@@ -58,5 +59,6 @@ export const ca: AppContent = {
   },
   news: newsCA,
   dashboard: dashboardCA,
+  report: reportCA,
   notFound: { title: 'Pàgina no trobada', body: "L'adreça no existeix o ha canviat.", backHome: "Torna a l'inici" },
 }

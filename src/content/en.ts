@@ -1,4 +1,5 @@
 import { dashboardEN } from './dashboard.en'
+import { reportEN } from './report.en'
 import { newsEN } from './news.en'
 import type { AppContent } from './types'
 
@@ -58,5 +59,6 @@ export const en: AppContent = {
   },
   news: newsEN,
   dashboard: dashboardEN,
+  report: reportEN,
   notFound: { title: 'Page not found', body: 'The address does not exist or has changed.', backHome: 'Back to home' },
 }

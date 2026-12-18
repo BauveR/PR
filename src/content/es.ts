@@ -1,4 +1,5 @@
 import { dashboardES } from './dashboard.es'
+import { reportES } from './report.es'
 import { newsES } from './news.es'
 import type { AppContent } from './types'
 
@@ -58,5 +59,6 @@ export const es: AppContent = {
   },
   news: newsES,
   dashboard: dashboardES,
+  report: reportES,
   notFound: { title: 'Página no encontrada', body: 'La dirección no existe o ha cambiado.', backHome: 'Volver al inicio' },
 }

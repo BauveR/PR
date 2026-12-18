@@ -24,3 +24,7 @@ PROMPT_MVP.md
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# Copias en conflicto de iCloud/Finder ("archivo 2.ts")
+* [0-9].*
+* [0-9]/

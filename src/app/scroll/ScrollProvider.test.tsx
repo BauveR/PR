@@ -58,6 +58,14 @@ describe('ScrollProvider', () => {
     expect(Lenis).not.toHaveBeenCalled()
   })
 
+  it('en el reporte público no carga Lenis', async () => {
+    window.history.pushState({}, '', '/report/c1?token=x')
+    renderHook(() => useScroll(), { wrapper })
+    await new Promise((r) => setTimeout(r, 0))
+    expect(Lenis).not.toHaveBeenCalled()
+    window.history.pushState({}, '', '/')
+  })
+
   it('useScroll falla fuera del provider', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     expect(() => renderHook(() => useScroll())).toThrow(/ScrollProvider/)

@@ -10,7 +10,6 @@ export interface LinkStat {
   title: string
   outlet: string
   url: string
-  slug: string
   clicks: number
 }
 
@@ -42,7 +41,7 @@ export function computeStats(links: NewsLink[], clicks: ClickEvent[], range: Dat
   const weekStart = addDays(range.to, -6)
 
   const linkStats: LinkStat[] = links
-    .map(({ id, title, outlet, url, slug }) => ({ id, title, outlet, url, slug, clicks: perLink.get(id) ?? 0 }))
+    .map(({ id, title, outlet, url }) => ({ id, title, outlet, url, clicks: perLink.get(id) ?? 0 }))
     .sort(byClicks)
 
   const outlets = new Map<string, { outlet: string; news: number; clicks: number }>()
@@ -70,4 +69,10 @@ export function computeStats(links: NewsLink[], clicks: ClickEvent[], range: Dat
     countries: [...countries].map(([country, n]) => ({ country, clicks: n })).sort(byClicks),
     botClicks: clicks.length - human.length,
   }
+}
+
+/** Lo que ve el cliente en su reporte público: sin email, ids internos ni slugs de seguimiento. */
+export interface PublicReport {
+  client: { name: string; logoUrl?: string; brandColor: string }
+  stats: ClientStats
 }
