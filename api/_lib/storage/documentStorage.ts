@@ -37,6 +37,7 @@ export function createDocumentStorage(load: Load, save: Save): Storage {
     saveLink: (link) => mutate((db) => upsert(db.links, link)),
 
     addClick: (click) => mutate((db) => void db.clicks.push(click)),
+    addClicks: (clicks) => mutate((db) => void db.clicks.push(...clicks)),
     listClicks: async (clientId, range) =>
       (await load()).clicks.filter((c) => c.clientId === clientId && inRange(c.at, range)),
 

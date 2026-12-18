@@ -35,9 +35,11 @@ export function describeStorageContract(name: string, create: () => Promise<Stor
       for (const at of ['2026-11-30T23:59:59.000Z', '2026-12-01T00:00:00.000Z', '2026-12-05T23:59:59.000Z']) {
         await storage.addClick(makeClick({ clientId: 'c1aaaa', at }))
       }
-      await storage.addClick(makeClick({ clientId: 'c2bbbb' }))
-      expect(await storage.listClicks('c1aaaa')).toHaveLength(3)
-      expect(await storage.listClicks('c1aaaa', { from: '2026-12-01', to: '2026-12-05' })).toHaveLength(2)
+      await storage.addClicks([makeClick({ clientId: 'c2bbbb' }), makeClick({ clientId: 'c1aaaa' })])
+      expect(await storage.listClicks('c2bbbb')).toHaveLength(1)
+      expect(await storage.listClicks('c1aaaa')).toHaveLength(4)
+      const range = { from: '2026-12-01', to: '2026-12-05' }
+      expect((await storage.listClicks('c1aaaa', range)).map((c) => c.at.slice(0, 10))).toEqual(['2026-12-01', '2026-12-05'])
     })
 
     it('lista envíos de todos o de un cliente, los más recientes primero', async () => {

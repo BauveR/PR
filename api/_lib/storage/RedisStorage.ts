@@ -61,6 +61,10 @@ export function createRedisStorage(redis: RedisClient): Storage {
     },
 
     addClick: async (click) => void (await redis.rpush(key.clicks(click.clientId), click)),
+    addClicks: async (clicks) => {
+      const byClient = Map.groupBy(clicks, (c) => c.clientId)
+      for (const [clientId, list] of byClient) await redis.rpush(key.clicks(clientId), ...list)
+    },
     listClicks: async (clientId, range) =>
       (await redis.lrange<ClickEvent>(key.clicks(clientId), 0, -1)).filter((c) => inRange(c.at, range)),
 

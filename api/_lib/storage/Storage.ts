@@ -17,6 +17,8 @@ export interface Storage {
   saveLink(link: NewsLink): Promise<void>
 
   addClick(click: ClickEvent): Promise<void>
+  /** Inserción en bloque (seed): una sola escritura por cliente. */
+  addClicks(clicks: ClickEvent[]): Promise<void>
   listClicks(clientId: string, range?: DateRange): Promise<ClickEvent[]>
 
   addDelivery(delivery: ReportDelivery): Promise<void>
