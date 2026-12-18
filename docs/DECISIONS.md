@@ -22,18 +22,22 @@ Registro breve de las decisiones tomadas al iniciar el proyecto (2026-12-18).
 
 ## 4. Autenticación del administrador
 
-- `POST /api/login` compara `ADMIN_PASSWORD` en tiempo constante
+- `/api/session` (GET estado · POST login · DELETE logout). El login compara `ADMIN_PASSWORD` en tiempo constante
   (`crypto.timingSafeEqual`) y devuelve una cookie de sesión firmada con HMAC
   (`HttpOnly`, `Secure`, `SameSite=Strict`, caducidad corta).
 - La contraseña nunca se guarda en el navegador. Las rutas de administración
   validan la cookie en el servidor.
+- La clave de la firma deriva de `REPORT_TOKEN_SECRET` y de la contraseña:
+  cambiar `ADMIN_PASSWORD` invalida todas las sesiones abiertas.
 
 ## 5. Funciones de `/api` y servidor local
 
 - Las funciones usan el formato estándar Web `Request → Response`, que Vercel
   acepta de forma nativa.
-- En local se montan con un pequeño plugin de Vite (middleware), sin necesidad
-  de `vercel dev` ni de iniciar sesión en Vercel.
+- En local se montan con un pequeño plugin de Vite (`dev/apiDevPlugin.ts`), sin
+  necesidad de `vercel dev`. Replica las rutas de Vercel (`[param]`, `/r/:slug`)
+  y carga `.env.local` en `process.env` (solo en desarrollo).
+- Los parámetros de ruta se leen con `pathParam()`: query o último segmento.
 - Los tests llaman a las funciones con `new Request(...)` directamente.
 
 ## 6. Ramas, commits y despliegue

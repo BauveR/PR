@@ -47,7 +47,7 @@ export default tseslint.config(
     rules: { 'react/jsx-no-literals': 'off' },
   },
   {
-    files: ['api/**/*.ts', 'scripts/**/*.ts', '*.config.{js,ts}'],
+    files: ['api/**/*.ts', 'scripts/**/*.ts', 'dev/**/*.ts', '*.config.{js,ts}'],
     languageOptions: { globals: globals.node },
   },
   {

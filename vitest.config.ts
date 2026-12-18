@@ -22,7 +22,7 @@ export default mergeConfig(
           test: {
             name: 'api',
             environment: 'node',
-            include: ['api/**/*.test.ts', 'shared/**/*.test.ts'],
+            include: ['api/**/*.test.ts', 'shared/**/*.test.ts', 'dev/**/*.test.ts'],
             unstubEnvs: true,
             restoreMocks: true,
           },
