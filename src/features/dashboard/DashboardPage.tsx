@@ -12,6 +12,7 @@ import { DashboardPanels } from './DashboardPanels'
 import { DateRangeFilter } from './DateRangeFilter'
 import { KpiGrid } from './KpiGrid'
 import { ReportLinkPanel } from './ReportLinkPanel'
+import { SendReportPanel } from './SendReportPanel'
 import { useDateRange } from './useDateRange'
 
 const linkClass = 'text-sm font-medium text-accent underline-offset-4 hover:underline'
@@ -48,7 +49,12 @@ export function DashboardPage() {
           </>
         )}
       </ResourceStatus>
-      <ReportLinkPanel clientId={clientId} range={range} />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <ReportLinkPanel clientId={clientId} range={range} />
+        {client.state.status === 'ready' && (
+          <SendReportPanel key={client.state.data.id} clientId={clientId} defaultTo={client.state.data.reportEmail} range={range} />
+        )}
+      </div>
     </div>
   )
 }

@@ -4,7 +4,7 @@ export interface Plural {
   other: string
 }
 
-import type { ReportLinkContent } from './report.types'
+import type { ReportLinkContent, SendReportContent } from './report.types'
 
 export interface DashboardContent {
   title: string
@@ -28,4 +28,5 @@ export interface DashboardContent {
   unknownCountry: string
   bots: Plural
   reportLink: ReportLinkContent
+  sendReport: SendReportContent
 }

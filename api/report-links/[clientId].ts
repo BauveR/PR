@@ -1,15 +1,11 @@
-import { reportLinkInputSchema } from '../../shared/schemas'
+import { reportLinkInputSchema } from '../../shared/reportSchemas'
 import type { Client } from '../../shared/types'
 import { readAuthEnv } from '../_lib/env'
 import { handler, HttpError, json, readJson } from '../_lib/http'
 import { pathParam } from '../_lib/params'
-import { createReportToken } from '../_lib/reportToken'
+import { createReportToken, reportPath } from '../_lib/reportToken'
 import { requireAdmin } from '../_lib/session'
 import { getStorage, type Storage } from '../_lib/storage'
-
-/** Ruta pública del reporte; el token va en la query y nunca se guarda en el servidor. */
-export const reportPath = (clientId: string, token: string) =>
-  `/report/${encodeURIComponent(clientId)}?token=${encodeURIComponent(token)}`
 
 /**
  * POST: crea un enlace firmado al reporte del cliente (los anteriores siguen valiendo).

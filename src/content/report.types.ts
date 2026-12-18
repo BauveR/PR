@@ -24,3 +24,14 @@ export interface ReportLinkContent {
   revoked: string
   error: string
 }
+
+export interface SendReportContent {
+  title: string
+  description: string
+  to: string
+  submit: string
+  sending: string
+  sent: string
+  simulated: string
+  error: string
+}

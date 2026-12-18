@@ -5,8 +5,8 @@ import {
   MAX_LINKS_PER_BATCH,
   metadataRequestSchema,
   newsBatchInputSchema,
-  sendReportInputSchema,
 } from './schemas'
+import { sendReportInputSchema } from './reportSchemas'
 
 describe('esquemas de entrada', () => {
   it('el formulario de cliente ignora campos internos', () => {
@@ -36,6 +36,8 @@ describe('esquemas de entrada', () => {
   it('el envío de reporte acepta destinatario opcional', () => {
     expect(sendReportInputSchema.safeParse({ clientId: 'client_01' }).success).toBe(true)
     expect(sendReportInputSchema.safeParse({ clientId: 'client_01', to: 'x' }).success).toBe(false)
+    expect(sendReportInputSchema.safeParse({ clientId: 'client_01', range: { from: '2026-12-01', to: '2026-12-10' }, locale: 'ca' }).success).toBe(true)
+    expect(sendReportInputSchema.safeParse({ clientId: 'client_01', locale: 'fr' }).success).toBe(false)
   })
 
   it('el rango de fechas exige from <= to', () => {

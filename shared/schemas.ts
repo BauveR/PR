@@ -84,12 +84,8 @@ export const linksQuerySchema = z.object({ clientId: idSchema })
 
 export const metadataRequestSchema = z.object({ url: httpUrl })
 export const loginInputSchema = z.object({ password: z.string().min(1).max(200) })
-export const sendReportInputSchema = z.object({ clientId: idSchema, to: email.optional() })
 
 export const dateRangeSchema = z
   .object({ from: isoDate, to: isoDate })
   .refine((r) => r.from <= r.to, { message: 'from must be before or equal to to', path: ['from'] })
   .refine((r) => daysInRange(r) <= MAX_RANGE_DAYS, { message: 'range too long', path: ['to'] })
-
-/** Crear enlace de reporte: caducidad en días (por defecto 90). */
-export const reportLinkInputSchema = z.object({ days: z.int().min(1).max(365).optional() })

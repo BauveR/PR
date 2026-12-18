@@ -10,8 +10,8 @@ import type {
   newsLinkUpdateSchema,
   newsMetaSchema,
   reportDeliverySchema,
-  sendReportInputSchema,
 } from './schemas'
+import type { sendReportInputSchema } from './reportSchemas'
 
 /** Tipos compartidos entre frontend y API, derivados de los esquemas zod. */
 export type Client = z.infer<typeof clientSchema>

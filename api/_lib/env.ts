@@ -46,3 +46,18 @@ export function readAuthEnv(env: Env = process.env): { adminPassword: string; se
   if (!parsed.success) throw new ServerConfigError()
   return { adminPassword: parsed.data.ADMIN_PASSWORD, secret: parsed.data.REPORT_TOKEN_SECRET }
 }
+
+const mailSchema = z
+  .object({
+    RESEND_API_KEY: optional(z.string().min(1)),
+    MAIL_FROM: optional(z.string().min(3).max(200)),
+  })
+  .refine((e) => !e.RESEND_API_KEY || Boolean(e.MAIL_FROM))
+
+/** Resend (clave y remitente) o `null` si no está configurado: entonces los envíos se simulan. */
+export function readMailEnv(env: Env = process.env): { apiKey: string; from: string } | null {
+  const parsed = mailSchema.safeParse(env)
+  if (!parsed.success) throw new ServerConfigError()
+  const { RESEND_API_KEY: apiKey, MAIL_FROM: from } = parsed.data
+  return apiKey && from ? { apiKey, from } : null
+}

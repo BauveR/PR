@@ -16,6 +16,10 @@ const TOKEN_FORMAT = /^(\d{1,9})\.(\d{10})\.([A-Za-z0-9_-]{43})$/
 const sign = (secret: string, clientId: string, version: number, exp: number) =>
   hmac(secret, `report-token|${clientId}|${version}|${exp}`)
 
+/** Ruta pública del reporte; el token va en la query y nunca se guarda en el servidor. */
+export const reportPath = (clientId: string, token: string) =>
+  `/report/${encodeURIComponent(clientId)}?token=${encodeURIComponent(token)}`
+
 /** Token del reporte de un cliente, válido `days` días o hasta que se revoque. */
 export function createReportToken(secret: string, client: Client, days = DEFAULT_TOKEN_DAYS, now = Date.now()) {
   const exp = Math.floor(now / 1000) + days * DAY_S

@@ -61,4 +61,14 @@ export const dashboardES: DashboardContent = {
     revoked: 'Enlaces revocados. Crea uno nuevo para volver a compartir el informe.',
     error: 'No se ha podido completar la acción. Inténtalo de nuevo.',
   },
+  sendReport: {
+    title: 'Enviar por email',
+    description: 'Envía el informe del periodo seleccionado con un enlace nuevo, válido 90 días.',
+    to: 'Destinatario',
+    submit: 'Enviar informe',
+    sending: 'Enviando…',
+    sent: 'Informe enviado a {to}.',
+    simulated: 'Envío simulado a {to}: configura RESEND_API_KEY y MAIL_FROM para enviar emails reales.',
+    error: 'No se ha podido enviar el informe. Revisa el destinatario e inténtalo de nuevo.',
+  },
 }

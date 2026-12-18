@@ -61,4 +61,14 @@ export const dashboardCA: DashboardContent = {
     revoked: "Enllaços revocats. Crea'n un de nou per tornar a compartir l'informe.",
     error: "No s'ha pogut completar l'acció. Torna-ho a provar.",
   },
+  sendReport: {
+    title: 'Envia per correu',
+    description: "Envia l'informe del període seleccionat amb un enllaç nou, vàlid 90 dies.",
+    to: 'Destinatari',
+    submit: "Envia l'informe",
+    sending: 'Enviant…',
+    sent: 'Informe enviat a {to}.',
+    simulated: 'Enviament simulat a {to}: configura RESEND_API_KEY i MAIL_FROM per enviar correus reals.',
+    error: "No s'ha pogut enviar l'informe. Revisa el destinatari i torna-ho a provar.",
+  },
 }

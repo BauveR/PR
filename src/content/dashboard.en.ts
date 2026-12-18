@@ -61,4 +61,14 @@ export const dashboardEN: DashboardContent = {
     revoked: 'Links revoked. Create a new one to share the report again.',
     error: 'The action could not be completed. Please try again.',
   },
+  sendReport: {
+    title: 'Send by email',
+    description: 'Send the report for the selected period with a new link, valid for 90 days.',
+    to: 'Recipient',
+    submit: 'Send report',
+    sending: 'Sending…',
+    sent: 'Report sent to {to}.',
+    simulated: 'Simulated send to {to}: set RESEND_API_KEY and MAIL_FROM to send real emails.',
+    error: 'The report could not be sent. Check the recipient and try again.',
+  },
 }
