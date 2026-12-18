@@ -19,7 +19,13 @@ export default mergeConfig(
         },
         {
           extends: true,
-          test: { name: 'api', environment: 'node', include: ['api/**/*.test.ts', 'shared/**/*.test.ts'] },
+          test: {
+            name: 'api',
+            environment: 'node',
+            include: ['api/**/*.test.ts', 'shared/**/*.test.ts'],
+            unstubEnvs: true,
+            restoreMocks: true,
+          },
         },
       ],
       coverage: {

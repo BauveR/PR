@@ -1,4 +1,4 @@
-import { isVercel, readUpstashEnv, ServerConfigError } from './env'
+import { isVercel, readAuthEnv, readUpstashEnv, ServerConfigError } from './env'
 
 const url = 'https://example-redis.upstash.io'
 
@@ -32,3 +32,21 @@ describe('env del servidor', () => {
     expect(isVercel({})).toBe(false)
   })
 })
+
+describe('readAuthEnv', () => {
+  const secret = 'k'.repeat(32)
+
+  it('devuelve contraseña y secreto válidos', () => {
+    expect(readAuthEnv({ ADMIN_PASSWORD: 'una-clave', REPORT_TOKEN_SECRET: secret })).toEqual({
+      adminPassword: 'una-clave',
+      secret,
+    })
+  })
+
+  it('falla si faltan, la contraseña es corta o el secreto tiene menos de 32 caracteres', () => {
+    for (const env of [{}, { ADMIN_PASSWORD: 'corta', REPORT_TOKEN_SECRET: secret }, { ADMIN_PASSWORD: 'una-clave', REPORT_TOKEN_SECRET: 'corto' }]) {
+      expect(() => readAuthEnv(env)).toThrow(ServerConfigError)
+    }
+  })
+})
+

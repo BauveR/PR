@@ -34,3 +34,15 @@ export function readUpstashEnv(env: Env = process.env): { url: string; token: st
 
 /** ¿Se está ejecutando en Vercel (sistema de archivos de solo lectura)? */
 export const isVercel = (env: Env = process.env): boolean => Boolean(env.VERCEL)
+
+const authSchema = z.object({
+  ADMIN_PASSWORD: z.string().min(8).max(200),
+  REPORT_TOKEN_SECRET: z.string().min(32),
+})
+
+/** Contraseña de administrador y secreto de firma. Obligatorios: sin ellos no hay acceso. */
+export function readAuthEnv(env: Env = process.env): { adminPassword: string; secret: string } {
+  const parsed = authSchema.safeParse(env)
+  if (!parsed.success) throw new ServerConfigError()
+  return { adminPassword: parsed.data.ADMIN_PASSWORD, secret: parsed.data.REPORT_TOKEN_SECRET }
+}
