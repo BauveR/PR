@@ -1,0 +1,6 @@
+# Los tests no se despliegan (cada archivo de api/ se convertiría en una función)
+**/*.test.ts
+**/*.test.tsx
+src/test
+coverage
+scripts
